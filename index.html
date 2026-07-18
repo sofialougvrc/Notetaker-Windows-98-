@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Petal Notes — Windows 98 Pink Edition</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --pink:#ffb6c1;--pink2:#ffc8d0;--pink3:#ffe0e6;--pink4:#fff0f3;--pink5:#fff8fa;
+  --pinkd:#e8a0ab;--pinkdd:#c97d8a;--white:#ffffff;--black:#000000;
+  --blue:#000080;--blued:#0000a8;
+  --btn-face:#d4c0c4;--btn-highlight:#fff;--btn-shadow:#808080;--btn-dark:#404040;
+  --font:'Arial',sans-serif;--mono:'Courier New',monospace;
+}
+
+html,body{height:100%;overflow:hidden;background:var(--pink3);}
+body{
+  font-family:var(--font);font-size:11px;user-select:none;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(255,182,193,0.15) 1px,rgba(255,182,193,0.15) 2px),
+    repeating-linear-gradient(90deg,transparent,transparent 1px,rgba(255,182,193,0.15) 1px,rgba(255,182,193,0.15) 2px);
+  background-size:20px 20px;
+}
+
+.win98{width:100%;height:100vh;display:flex;flex-direction:column;
+  border:2px solid var(--black);
+  box-shadow:inset -1px -1px 0 var(--btn-shadow),inset 1px 1px 0 var(--btn-highlight);
+  background:var(--btn-face);}
+
+/* TITLE BAR */
+.titlebar{background:linear-gradient(90deg,#000080,#1084d0);height:22px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 3px 0 6px;flex-shrink:0;}
+.titlebar-text{color:#fff;font-family:'VT323','Arial',sans-serif;font-size:15px;text-shadow:1px 1px 0 rgba(0,0,0,0.4);}
+.win-btns{display:flex;gap:2px;}
+.win-btn{width:16px;height:14px;background:var(--btn-face);border:1px solid var(--btn-dark);
+  box-shadow:inset -1px -1px 0 var(--btn-shadow),inset 1px 1px 0 var(--btn-highlight);
+  font-size:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-weight:bold;color:var(--black);line-height:1;}
+.win-btn:hover{background:#ffe4e8;}
+.win-btn:active{box-shadow:inset 1px 1px 0 var(--btn-shadow),inset -1px -1px 0 var(--btn-highlight);}
+
+/* MENU BAR */
+.menubar{height:20px;background:var(--pink4);border-bottom:1px solid var(--btn-shadow);
+  display:flex;align-items:center;padding:0 4px;gap:0;flex-shrink:0;}
+.menu-item{padding:2px 8px;font-size:11px;cursor:pointer;border:1px solid transparent;}
+.menu-item:hover{background:var(--blue);color:#fff;border:1px dotted #fff;}
+
+/* TOOLBAR */
+.toolbar{height:28px;background:var(--pink4);border-bottom:2px solid var(--btn-shadow);
+  display:flex;align-items:center;padding:2px 4px;gap:3px;flex-shrink:0;
+  box-shadow:inset 0 -1px 0 var(--btn-highlight);}
+.tb-btn{height:22px;min-width:22px;background:var(--btn-face);border:1px solid var(--btn-dark);
+  box-shadow:inset -1px -1px 0 var(--btn-shadow),inset 1px 1px 0 var(--btn-highlight);
+  cursor:pointer;font-size:11px;padding:0 5px;display:flex;align-items:center;justify-content:center;
+  color:var(--black);font-family:var(--font);white-space:nowrap;}
+.tb-btn:hover{background:var(--pink2);}
+.tb-btn:active{box-shadow:inset 1px 1px 0 var(--btn-shadow),inset -1px -1px 0 var(--btn-highlight);background:var(--pink);}
+.tb-sep{width:1px;height:18px;background:var(--btn-shadow);margin:0 2px;border-right:1px solid var(--btn-highlight);}
+.tb-select{height:22px;background:var(--white);border:2px inset var(--btn-shadow);
+  font-size:11px;font-family:var(--font);padding:0 3px;cursor:pointer;}
+
+/* MAIN AREA */
+.main-area{display:flex;flex:1;overflow:hidden;border-top:1px solid var(--btn-highlight);}
+
+/* SIDEBAR */
+.sidebar{width:210px;flex-shrink:0;background:var(--pink5);
+  border-right:2px solid var(--btn-shadow);
+  box-shadow:inset -1px 0 0 var(--btn-highlight);display:flex;flex-direction:column;overflow:hidden;}
+.sidebar-header{background:var(--pink3);border-bottom:1px solid var(--pinkd);
+  padding:4px 6px;font-weight:bold;font-size:11px;display:flex;align-items:center;justify-content:space-between;}
+.note-count{background:var(--blue);color:#fff;padding:0 5px;font-size:10px;border-radius:8px;font-family:var(--mono);}
+.search-area{padding:4px;border-bottom:1px solid var(--pinkd);}
+.win-input{width:100%;height:20px;background:var(--white);border:2px inset var(--btn-shadow);
+  font-size:11px;font-family:var(--font);padding:0 4px;outline:none;}
+.win-input:focus{border-color:var(--blue);}
+
+/* NOTE LIST */
+.note-list{flex:1;overflow-y:auto;padding:2px;}
+.note-list::-webkit-scrollbar{width:16px;}
+.note-list::-webkit-scrollbar-track{background:var(--pink4);border:1px inset var(--btn-shadow);}
+.note-list::-webkit-scrollbar-thumb{background:var(--btn-face);border:1px solid var(--btn-dark);
+  box-shadow:inset -1px -1px 0 var(--btn-shadow),inset 1px 1px 0 var(--btn-highlight);}
+.note-item{padding:3px 6px;cursor:pointer;border:1px solid transparent;margin:1px 0;
+  display:flex;align-items:center;gap:4px;}
+.note-item:hover{background:var(--pink2);border:1px dotted var(--pinkdd);}
+.note-item.active{background:var(--blue);color:#fff;border:1px solid var(--blued);}
+.note-item-icon{font-size:12px;flex-shrink:0;}
+.note-item-text{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;flex:1;}
+.note-item-date{font-size:9px;color:var(--btn-shadow);flex-shrink:0;}
+.note-item.active .note-item-date{color:rgba(255,255,255,0.7);}
+
+/* TAGS */
+.tags-area{padding:3px 4px;border-top:1px solid var(--pinkd);background:var(--pink4);}
+.tags-label{font-size:9px;color:var(--btn-shadow);margin-bottom:2px;}
+.tags-row{display:flex;flex-wrap:wrap;gap:2px;}
+.tag-pill{background:var(--pink2);border:1px solid var(--pinkdd);
+  box-shadow:inset -1px -1px 0 var(--pinkdd),inset 1px 1px 0 var(--btn-highlight);
+  padding:1px 5px;font-size:9px;cursor:pointer;color:var(--black);}
+.tag-pill:hover,.tag-pill.active{background:var(--blue);color:#fff;border-color:var(--blued);}
+
+/* EDITOR */
+.editor-pane{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--white);}
+.editor-inner{flex:1;display:none;flex-direction:column;overflow:hidden;}
+.editor-inner.visible{display:flex;}
+.note-header{background:var(--pink4);border-bottom:1px solid var(--pinkd);padding:6px 10px 4px;flex-shrink:0;}
+.note-title-input{width:100%;background:transparent;border:none;outline:none;
+  font-size:16px;font-weight:bold;font-family:var(--font);color:var(--black);
+  border-bottom:2px inset var(--pinkd);padding-bottom:2px;}
+.note-title-input::placeholder{color:var(--btn-shadow);}
+.note-meta-row{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:9px;color:var(--btn-shadow);font-family:var(--mono);flex-wrap:wrap;}
+.note-tag-input{height:16px;background:var(--white);border:1px inset var(--btn-shadow);
+  font-size:10px;font-family:var(--font);padding:0 4px;outline:none;width:90px;}
+.note-content{flex:1;padding:8px 12px;overflow-y:auto;font-size:13px;line-height:1.7;
+  font-family:var(--font);outline:none;min-height:100px;color:var(--black);background:var(--white);}
+.note-content:empty::before{content:attr(data-placeholder);color:#b0b0b0;font-style:italic;pointer-events:none;}
+.note-content::-webkit-scrollbar{width:16px;}
+.note-content::-webkit-scrollbar-track{background:var(--pink4);border:1px inset var(--btn-shadow);}
+.note-content::-webkit-scrollbar-thumb{background:var(--btn-face);border:1px solid var(--btn-dark);
+  box-shadow:inset -1px -1px 0 var(--btn-shadow),inset 1px 1px 0 var(--btn-highlight);}
+
+/* STATUS BAR */
+.statusbar{height:22px;background:var(--pink4);border-top:2px solid var(--btn-shadow);
+  box-shadow:inset 0 1px 0 var(--btn-highlight);display:flex;align-items:center;
+  padding:0 6px;gap:0;flex-shrink:0;font-size:10px;font-family:var(--mono);}
+.status-panel{padding:1px 8px;border:1px inset var(--btn-shadow);margin-right:2px;
+  font-size:10px;color:var(--black);display:flex;align-items:center;gap:4px;}
+.save-light{width:8px;height:8px;border-radius:50%;background:#00aa00;border:1px solid #005500;
+  display:inline-block;box-shadow:0 0 4px #00ff00;}
+.save-light.dirty{background:#ffaa00;border-color:#996600;box-shadow:0 0 4px #ffcc00;}
+.clock-display{padding:1px 8px;border:1px inset var(--btn-shadow);font-family:var(--mono);
+  font-size:10px;background:var(--white);margin-right:2px;}
+
+/* EMPTY STATE */
+.editor-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;background:var(--white);}
+.ee-window{background:var(--pink4);border:2px solid var(--btn-dark);
+  box-shadow:inset -2px -2px 0 var(--btn-shadow),inset 2px 2px 0 var(--btn-highlight);
+  padding:20px 30px;text-align:center;max-width:280px;}
+.ee-icon{font-size:40px;margin-bottom:8px;}
+.ee-title{font-weight:bold;font-size:13px;margin-bottom:4px;}
+.ee-sub{font-size:10px;color:var(--btn-shadow);line-height:1.6;margin-bottom:10px;}
+.win98-btn{background:var(--btn-face);border:2px solid var(--btn-dark);
+  box-shadow:inset -2px -2px 0 var(--btn-shadow),inset 2px 2px 0 var(--btn-highlight);
+  padding:4px 16px;font-family:var(--font);font-size:11px;cursor:pointer;font-weight:bold;}
+.win98-btn:hover{background:var(--pink2);}
+.win98-btn:active{box-shadow:inset 2px 2px 0 var(--btn-shadow),inset -2px -2px 0 var(--btn-highlight);}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.15);
+  align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-win{background:var(--btn-face);border:2px solid var(--btn-dark);
+  box-shadow:4px 4px 0 var(--btn-shadow),inset -1px -1px 0 var(--btn-shadow),inset 1px 1px 0 var(--btn-highlight);
+  min-width:300px;max-width:440px;width:90%;position:relative;}
+.modal-title{background:linear-gradient(90deg,#000080,#1084d0);height:22px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 3px 0 6px;}
+.modal-title-text{color:#fff;font-family:'VT323','Arial',sans-serif;font-size:15px;text-shadow:1px 1px 0 rgba(0,0,0,0.4);}
+.modal-body{padding:14px;}
+.modal-footer{padding:8px 14px;border-top:1px solid var(--btn-shadow);display:flex;justify-content:flex-end;gap:6px;}
+
+/* MOOD */
+.mood-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:10px;}
+.mood-btn{background:var(--white);border:2px inset var(--btn-shadow);font-size:20px;padding:6px;cursor:pointer;text-align:center;}
+.mood-btn:hover{background:var(--pink2);}
+.mood-btn.selected{border:2px solid var(--blue);background:var(--pink);}
+
+/* STICKERS */
+.sticker-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.sticker-btn{background:var(--white);border:1px inset var(--btn-shadow);font-size:16px;padding:4px;cursor:pointer;text-align:center;}
+.sticker-btn:hover{background:var(--pink2);border:1px solid var(--blue);}
+
+/* WORD SEARCH */
+.ws-grid{display:grid;gap:2px;justify-content:center;margin-bottom:8px;}
+.ws-cell{width:26px;height:26px;background:var(--white);border:1px inset var(--btn-shadow);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;
+  cursor:pointer;font-family:var(--mono);text-transform:uppercase;}
+.ws-cell:hover{background:var(--pink2);}
+.ws-cell.selected{background:var(--pink);border-color:var(--pinkdd);}
+.ws-cell.found{background:#90ee90;border-color:#3a8a3a;}
+.ws-words{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.ws-word{font-size:10px;padding:2px 6px;background:var(--pink4);border:1px solid var(--pinkd);font-family:var(--mono);text-transform:uppercase;}
+.ws-word.found{text-decoration:line-through;color:var(--btn-shadow);}
+
+/* PROMPTS */
+.prompt-item{padding:5px 8px;border:1px solid var(--pinkd);background:var(--pink5);cursor:pointer;font-size:11px;line-height:1.5;margin-bottom:3px;}
+.prompt-item:hover{background:var(--pink2);}
+
+/* CALENDAR */
+.cal-cell{width:28px;height:22px;font-size:10px;text-align:center;display:flex;
+  align-items:center;justify-content:center;cursor:pointer;font-family:var(--mono);border:1px solid transparent;}
+.cal-cell.today{background:var(--blue);color:#fff;}
+.cal-cell.has-note{background:var(--pink);border:1px solid var(--pinkdd);}
+
+/* TOAST */
+.toast98{position:fixed;bottom:30px;right:10px;z-index:300;background:var(--pink4);
+  border:2px solid var(--btn-dark);
+  box-shadow:2px 2px 0 var(--btn-shadow),inset -1px -1px 0 var(--btn-shadow),inset 1px 1px 0 var(--btn-highlight);
+  padding:8px 14px;font-size:11px;font-family:var(--font);
+  opacity:0;transform:translateY(8px);transition:all 0.2s;pointer-events:none;
+  min-width:160px;text-align:center;}
+.toast98.show{opacity:1;transform:translateY(0);}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;pointer-events:none;z-index:999;width:8px;height:8px;
+  animation:confettiFall 1.5s ease-in forwards;}
+@keyframes confettiFall{from{transform:translateY(-10px) rotate(0deg);opacity:1;}to{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="toast98" id="toast98"></div>
+
+<div class="win98">
+
+  <!-- TITLE BAR -->
+  <div class="titlebar">
+    <div style="display:flex;align-items:center;gap:5px;">
+      <span style="font-size:13px;">💾</span>
+      <span class="titlebar-text">Petal Notes for Windows 98 — [Pink Edition]</span>
+    </div>
+    <div class="win-btns">
+      <div class="win-btn" onclick="minimizeAnim()">_</div>
+      <div class="win-btn">□</div>
+      <div class="win-btn" onclick="toast98msg('Windows has protected this note! 💖')">✕</div>
+    </div>
+  </div>
+
+  <!-- MENU BAR -->
+  <div class="menubar">
+    <div class="menu-item" onclick="newNote()">📄 File → New</div>
+    <div class="menu-item" onclick="saveCurrentNote();toast98msg('💾 Saved!')">💾 Save</div>
+    <div class="menu-item" onclick="exportNotes()">📤 Export</div>
+    <div class="menu-item" onclick="openMood()">🎀 Mood</div>
+    <div class="menu-item" onclick="openStickers()">✨ Stickers</div>
+    <div class="menu-item" onclick="openWordSearch()">🔤 MiniGame</div>
+    <div class="menu-item" onclick="openMagic()">🌸 Magic Prompts</div>
+    <div class="menu-item" onclick="openDiary()">📅 Diary</div>
+    <div class="menu-item" onclick="openHelp()">❓ Help</div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <button class="tb-btn" onclick="newNote()">📝 New</button>
+    <button class="tb-btn" onclick="saveCurrentNote();toast98msg('💾 Saved!')">💾 Save</button>
+    <button class="tb-btn" onclick="deleteCurrentNote()">🗑️ Del</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" onmousedown="fmtDown(event,'bold')"><b>B</b></button>
+    <button class="tb-btn" onmousedown="fmtDown(event,'italic')"><i>I</i></button>
+    <button class="tb-btn" onmousedown="fmtDown(event,'underline')"><u>U</u></button>
+    <select class="tb-select" onchange="applyFontSize(this.value);this.value=''">
+      <option value="">Size</option>
+      <option value="1">Tiny</option>
+      <option value="2">Small</option>
+      <option value="3">Normal</option>
+      <option value="4">Medium</option>
+      <option value="5">Large</option>
+    </select>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" onmousedown="insertTxt(event,'• ')">• List</button>
+    <button class="tb-btn" onmousedown="insertTxt(event,'☐ ')">☐ Task</button>
+    <button class="tb-btn" onmousedown="insertTxt(event,'★ ')">★ Star</button>
+    <button class="tb-btn" onmousedown="insertTxt(event,'─────────────\n')">— Line</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" onclick="openStickers()">✨ Sticker</button>
+    <button class="tb-btn" onclick="openMood()">🎀 Mood</button>
+    <button class="tb-btn" onclick="openMagic()">🌸 Prompts</button>
+    <button class="tb-btn" onclick="spawnConfetti()">🎉 Party!</button>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        📁 My Notes
+        <span class="note-count" id="noteCount">0</span>
+      </div>
+      <div class="search-area">
+        <input class="win-input" id="searchBox" placeholder="🔍 Search notes..." oninput="renderList()">
+      </div>
+      <div class="note-list" id="noteList"></div>
+      <div class="tags-area">
+        <div class="tags-label">TAGS:</div>
+        <div class="tags-row" id="tagsRow">
+          <div class="tag-pill active" onclick="filterByTag('all',this)">All</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDITOR PANE -->
+    <div class="editor-pane">
+
+      <div class="editor-empty" id="editorEmpty">
+        <div class="ee-window">
+          <div class="ee-icon">🌸</div>
+          <div class="ee-title">Welcome to Petal Notes!</div>
+          <div class="ee-sub">A pretty notetaker with moods, stickers,<br>mini games, writing prompts & more!<br><br>Notes auto-save as you type.</div>
+          <button class="win98-btn" onclick="newNote()">✦ Create First Note</button>
+        </div>
+      </div>
+
+      <div class="editor-inner" id="activeEditor">
+        <div class="note-header">
+          <input class="note-title-input" id="noteTitleInput" placeholder="Untitled Note" oninput="markDirty()" onblur="saveCurrentNote()">
+          <div class="note-meta-row">
+            <span id="metaDate">—</span>
+            <span>|</span>
+            <span id="currentMood">No mood</span>
+            <span>|</span>
+            <input class="note-tag-input" id="tagInput" placeholder="+ add tag, Enter" onkeydown="tagKeydown(event)">
+            <div id="metaTags" style="display:flex;gap:3px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+        <div class="note-content" id="noteContent" contenteditable="true"
+          data-placeholder="Start writing... ✨ Use the toolbar above for formatting!"
+          oninput="markDirty();" onblur="saveCurrentNote()"></div>
+        <div class="statusbar">
+          <div class="status-panel"><span class="save-light" id="saveLight"></span><span id="saveText">Saved</span></div>
+          <div class="status-panel">Words: <span id="wordCount">0</span></div>
+          <div class="status-panel">Chars: <span id="charCount">0</span></div>
+          <div class="status-panel">🔥 <span id="streakCount">0</span>-day streak</div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:4px;">
+            <div class="clock-display" id="clockDisplay">12:00:00 AM</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── MOOD MODAL ── -->
+<div class="modal-overlay" id="moodModal">
+  <div class="modal-win">
+    <div class="modal-title">
+      <span class="modal-title-text">🎀 Set Your Mood</span>
+      <div class="win-btns"><div class="win-btn" onclick="closeMood()">✕</div></div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:11px;margin-bottom:8px;color:#555;">How are you feeling right now?</p>
+      <div class="mood-grid" id="moodGrid"></div>
+      <div style="font-size:11px;color:#666;padding:4px;background:var(--white);border:1px inset var(--btn-shadow);" id="moodLabel">Click a mood above ↑</div>
+    </div>
+    <div class="modal-footer">
+      <button class="win98-btn" onclick="applyMood()">OK</button>
+      <button class="win98-btn" onclick="closeMood()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── STICKERS MODAL ── -->
+<div class="modal-overlay" id="stickerModal">
+  <div class="modal-win">
+    <div class="modal-title">
+      <span class="modal-title-text">✨ Sticker Picker</span>
+      <div class="win-btns"><div class="win-btn" onclick="closeStickers()">✕</div></div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:11px;margin-bottom:8px;color:#555;">Click a sticker to insert it into your note!</p>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="win98-btn" onclick="closeStickers()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── WORD SEARCH MODAL ── -->
+<div class="modal-overlay" id="wsModal">
+  <div class="modal-win" style="min-width:360px;">
+    <div class="modal-title">
+      <span class="modal-title-text">🔤 Mini Word Search — Take a Break!</span>
+      <div class="win-btns"><div class="win-btn" onclick="closeWordSearch()">✕</div></div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:11px;margin-bottom:6px;color:#555;">Click letters to select — find all hidden words!</p>
+      <div class="ws-grid" id="wsGrid" style="grid-template-columns:repeat(9,26px);"></div>
+      <div class="ws-words" id="wsWords"></div>
+      <div id="wsScore" style="margin-top:8px;font-size:11px;font-family:var(--mono);color:var(--blue);font-weight:bold;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="win98-btn" onclick="generateWordSearch()">🎲 New Game</button>
+      <button class="win98-btn" onclick="closeWordSearch()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAGIC PROMPTS MODAL ── -->
+<div class="modal-overlay" id="magicModal">
+  <div class="modal-win">
+    <div class="modal-title">
+      <span class="modal-title-text">🌸 Magic Writing Prompts</span>
+      <div class="win-btns"><div class="win-btn" onclick="closeMagic()">✕</div></div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:11px;margin-bottom:8px;color:#555;">Need inspiration? Click a prompt to insert it!</p>
+      <div id="promptList"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="win98-btn" onclick="rollPrompts()">🎲 Shuffle</button>
+      <button class="win98-btn" onclick="closeMagic()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DIARY MODAL ── -->
+<div class="modal-overlay" id="diaryModal">
+  <div class="modal-win">
+    <div class="modal-title">
+      <span class="modal-title-text">📅 Diary & Calendar View</span>
+      <div class="win-btns"><div class="win-btn" onclick="closeDiary()">✕</div></div>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:11px;font-weight:bold;margin-bottom:4px;" id="diaryDateLabel"></div>
+      <div id="calendarWidget" style="display:grid;grid-template-columns:repeat(7,28px);gap:2px;justify-content:center;margin-bottom:10px;"></div>
+      <div style="font-size:10px;color:#888;text-align:center;margin-bottom:6px;">🌸 = notes on this day &nbsp; 🔵 = today</div>
+      <p style="font-size:11px;font-weight:bold;margin-bottom:4px;">Today's entries:</p>
+      <div id="diaryEntryList" style="font-size:11px;max-height:100px;overflow-y:auto;background:var(--white);border:1px inset var(--btn-shadow);padding:4px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="win98-btn" onclick="newDiaryNote()">📝 New Entry for Today</button>
+      <button class="win98-btn" onclick="closeDiary()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── HELP MODAL ── -->
+<div class="modal-overlay" id="helpModal">
+  <div class="modal-win">
+    <div class="modal-title">
+      <span class="modal-title-text">❓ Petal Notes — Help & Shortcuts</span>
+      <div class="win-btns"><div class="win-btn" onclick="closeHelp()">✕</div></div>
+    </div>
+    <div class="modal-body" style="font-size:11px;line-height:1.8;">
+      <b>Keyboard Shortcuts:</b><br>
+      Ctrl+N — New note<br>
+      Ctrl+S — Save note<br>
+      Ctrl+B — Bold &nbsp; Ctrl+I — Italic &nbsp; Ctrl+U — Underline<br><br>
+      <b>Fun Features:</b><br>
+      🎀 Mood — Tag each note with how you feel<br>
+      ✨ Stickers — Insert emoji stickers anywhere<br>
+      🔤 MiniGame — Play a word search for a break<br>
+      🌸 Magic Prompts — Get random writing prompts<br>
+      📅 Diary — Calendar view of your note history<br>
+      🔥 Streak — Keep your daily writing streak alive<br>
+      🎉 Party — Confetti because you deserve it!<br><br>
+      <b>Tags:</b> Type in the tag box and press Enter.<br>
+      <b>Notes auto-save</b> after 1.2 seconds of inactivity.
+    </div>
+    <div class="modal-footer">
+      <button class="win98-btn" onclick="closeHelp()">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════
+// STATE & DATA
+// ═══════════════════════════
+let notes=[],currentId=null,activeTag='all',saveTimer=null,pendingMood=null;
+let wsGridData=[],wsSelected=[],wsFound=[];
+
+const MOODS=[
+  {e:'😊',l:'Happy'},{e:'😢',l:'Sad'},{e:'😤',l:'Angry'},
+  {e:'😌',l:'Calm'},{e:'🥰',l:'Loved'},{e:'😴',l:'Sleepy'},
+  {e:'🤩',l:'Excited'},{e:'😰',l:'Anxious'},{e:'🥳',l:'Party!'},
+  {e:'🌸',l:'Soft'},{e:'🔥',l:'Hyped'},{e:'🤔',l:'Thinking'},
+  {e:'💪',l:'Strong'},{e:'🌙',l:'Dreamy'},{e:'☕',l:'Cozy'},
+];
+
+const STICKERS=[
+  '🌸','🌷','🌹','🌺','🌻','🌼','💐','🍀',
+  '⭐','✨','💫','🌟','❤️','💗','💖','💝',
+  '🎀','🍰','🧁','🍩','🍭','🍬','🦋','🐝',
+  '🌙','☀️','🌈','🌊','📚','🎵','🎉','🦄',
+  '🐱','🐰','🍓','🍒','🎁','💎','🌿','✿',
+  '🍵','🧸','🪷','🫧','🌛','💌','🎐','🪐',
+];
+
+const PROMPTS=[
+  "Write about a moment today that made you smile.",
+  "Describe your perfect Saturday morning in detail.",
+  "What's one thing you'd tell your younger self?",
+  "List 5 things you're genuinely grateful for right now.",
+  "Write a letter to your future self (1 year from now).",
+  "What does your dream home look, smell, and feel like?",
+  "Describe your happiest memory with all five senses.",
+  "What's something important you learned this week?",
+  "Write a poem using only 6 words.",
+  "If you could have dinner with anyone, who and why?",
+  "What one habit would change your life if you started today?",
+  "Describe the last song you listened to as a physical feeling.",
+  "Write about a colour that perfectly matches your current mood.",
+  "What are you most looking forward to this month?",
+  "List 10 little things that bring you unexpected joy.",
+  "Write about a book, film or show that genuinely changed you.",
+  "What does your ideal morning routine look like, step by step?",
+  "If your life was a movie, what's the title and genre?",
+  "Write about a place that feels most like home to you.",
+  "What is one boundary you need to set — and how will you?",
+  "Describe a person who has quietly shaped who you are.",
+  "What would you do if you knew you couldn't fail?",
+  "Write about a small act of kindness you witnessed recently.",
+  "What does success look like to you — not to anyone else?",
+];
+
+const WS_WORDS=['PETAL','NOTES','WRITE','HAPPY','PINK','BLOOM','DREAM','HEART'];
+
+const SK='petal_win98_v2';
+const STREAK_KEY='petal_streak_v2';
+
+// ═══════════════════════════
+// STORAGE
+// ═══════════════════════════
+function load(){try{const r=localStorage.getItem(SK);if(r)notes=JSON.parse(r);}catch(e){notes=[];}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(notes));}catch(e){}}
+
+// ═══════════════════════════
+// STREAK
+// ═══════════════════════════
+function updateStreak(){
+  try{
+    const today=new Date().toDateString();
+    let sd=JSON.parse(localStorage.getItem(STREAK_KEY)||'{"last":"","count":0}');
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    if(sd.last!==today){
+      sd.count=(sd.last===yesterday)?sd.count+1:1;
+      sd.last=today;
+      localStorage.setItem(STREAK_KEY,JSON.stringify(sd));
+    }
+    document.getElementById('streakCount').textContent=sd.count;
+  }catch(e){}
+}
+
+// ═══════════════════════════
+// NOTES CRUD
+// ═══════════════════════════
+function newNote(){
+  const note={id:Date.now(),title:'',content:'',tags:[],mood:'',
+    created:new Date().toISOString(),updated:new Date().toISOString()};
+  notes.unshift(note);save();renderList();openNote(note.id);
+  setTimeout(()=>document.getElementById('noteTitleInput').focus(),80);
+  toast98msg('📝 New note created!');updateStreak();
+}
+
+function openNote(id){
+  currentId=id;
+  const note=notes.find(n=>n.id===id);if(!note)return;
+  document.getElementById('editorEmpty').style.display='none';
+  document.getElementById('activeEditor').classList.add('visible');
+  document.getElementById('noteTitleInput').value=note.title;
+  document.getElementById('noteContent').innerHTML=note.content||'';
+  document.getElementById('tagInput').value='';
+  updateMoodDisplay(note);renderMetaTags(note);
+  document.getElementById('metaDate').textContent=fmtDate(note.updated);
+  updateStats();markClean();renderList();
+}
+
+function saveCurrentNote(){
+  if(!currentId)return;
+  const note=notes.find(n=>n.id===currentId);if(!note)return;
+  note.title=document.getElementById('noteTitleInput').value||'Untitled';
+  note.content=document.getElementById('noteContent').innerHTML;
+  note.updated=new Date().toISOString();
+  save();markClean();renderList();updateTagFilters();
+}
+
+function deleteCurrentNote(){
+  if(!currentId){toast98msg('No note selected!');return;}
+  if(!confirm('Delete this note? This cannot be undone.')){return;}
+  notes=notes.filter(n=>n.id!==currentId);save();currentId=null;
+  document.getElementById('editorEmpty').style.display='flex';
+  document.getElementById('activeEditor').classList.remove('visible');
+  renderList();updateTagFilters();toast98msg('🗑️ Note deleted.');
+}
+
+function markDirty(){
+  clearTimeout(saveTimer);
+  document.getElementById('saveLight').className='save-light dirty';
+  document.getElementById('saveText').textContent='Unsaved';
+  updateStats();
+  saveTimer=setTimeout(saveCurrentNote,1200);
+}
+function markClean(){
+  document.getElementById('saveLight').className='save-light';
+  document.getElementById('saveText').textContent='Saved';
+}
+
+// ═══════════════════════════
+// RENDER
+// ═══════════════════════════
+function renderList(){
+  const search=document.getElementById('searchBox').value.toLowerCase();
+  const list=document.getElementById('noteList');list.innerHTML='';
+  let filtered=notes.filter(n=>{
+    const mt=activeTag==='all'||n.tags.includes(activeTag);
+    const ms=!search||(n.title+' '+n.content+' '+n.tags.join(' ')).toLowerCase().includes(search);
+    return mt&&ms;
+  });
+  document.getElementById('noteCount').textContent=notes.length;
+  if(!filtered.length){
+    list.innerHTML='<div style="padding:10px;color:#888;font-size:10px;text-align:center;">No notes found 🌸</div>';
+    return;
+  }
+  filtered.forEach(note=>{
+    const div=document.createElement('div');
+    div.className='note-item'+(note.id===currentId?' active':'');
+    div.innerHTML=`<span class="note-item-icon">${note.mood||'📄'}</span><span class="note-item-text">${escHtml(note.title||'Untitled')}</span><span class="note-item-date">${fmtDate(note.updated)}</span>`;
+    div.onclick=()=>openNote(note.id);
+    list.appendChild(div);
+  });
+}
+
+function updateTagFilters(){
+  const allTags=[...new Set(notes.flatMap(n=>n.tags))];
+  const row=document.getElementById('tagsRow');
+  row.innerHTML=`<div class="tag-pill${activeTag==='all'?' active':''}" onclick="filterByTag('all',this)">All</div>`;
+  allTags.forEach(tag=>{
+    const d=document.createElement('div');d.className='tag-pill'+(activeTag===tag?' active':'');
+    d.textContent=tag;d.onclick=function(){filterByTag(tag,this);};row.appendChild(d);
+  });
+}
+
+function filterByTag(tag,el){
+  activeTag=tag;
+  document.querySelectorAll('.tag-pill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');renderList();
+}
+
+function updateMoodDisplay(note){
+  const m=MOODS.find(x=>x.e===note.mood);
+  document.getElementById('currentMood').textContent=note.mood?(note.mood+' '+m?.l):'No mood';
+}
+
+function renderMetaTags(note){
+  const wrap=document.getElementById('metaTags');
+  wrap.innerHTML=note.tags.map(t=>`<div class="tag-pill" onclick="removeTag('${escHtml(t)}')" style="cursor:pointer;">${escHtml(t)} ×</div>`).join('');
+}
+
+// ═══════════════════════════
+// TAGS
+// ═══════════════════════════
+function tagKeydown(e){
+  if(e.key==='Enter'||e.key===','){
+    e.preventDefault();
+    const v=e.target.value.trim().replace(/,$/,'');
+    if(v)addTag(v);e.target.value='';
+  }
+}
+function addTag(tag){
+  if(!currentId)return;
+  const note=notes.find(n=>n.id===currentId);
+  if(!note||note.tags.includes(tag)||note.tags.length>=6)return;
+  note.tags.push(tag);note.updated=new Date().toISOString();
+  save();renderMetaTags(note);updateTagFilters();renderList();
+  toast98msg('🏷️ Tag: '+tag);
+}
+function removeTag(tag){
+  if(!currentId)return;
+  const note=notes.find(n=>n.id===currentId);if(!note)return;
+  note.tags=note.tags.filter(t=>t!==tag);save();renderMetaTags(note);updateTagFilters();renderList();
+}
+
+// ═══════════════════════════
+// FORMATTING
+// ═══════════════════════════
+function fmtDown(e,cmd){e.preventDefault();document.execCommand(cmd,false,null);markDirty();}
+function applyFontSize(v){if(!v)return;document.getElementById('noteContent').focus();document.execCommand('fontSize',false,v);markDirty();}
+function insertTxt(e,txt){e.preventDefault();document.execCommand('insertText',false,txt);markDirty();}
+
+// ═══════════════════════════
+// STATS
+// ═══════════════════════════
+function updateStats(){
+  const text=document.getElementById('noteContent').innerText||'';
+  document.getElementById('wordCount').textContent=text.trim()?text.trim().split(/\s+/).length:0;
+  document.getElementById('charCount').textContent=text.length;
+}
+
+// ═══════════════════════════
+// CLOCK
+// ═══════════════════════════
+function updateClock(){
+  const now=new Date();let h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();
+  const ap=h>=12?'PM':'AM';h=h%12||12;
+  document.getElementById('clockDisplay').textContent=
+    String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+' '+ap;
+}
+setInterval(updateClock,1000);updateClock();
+
+// ═══════════════════════════
+// EXPORT
+// ═══════════════════════════
+function exportNotes(){
+  if(!notes.length){toast98msg('No notes to export!');return;}
+  const text=notes.map(n=>{
+    const tmp=document.createElement('div');tmp.innerHTML=n.content||'';
+    return `=== ${n.title||'Untitled'} ===\nUpdated: ${fmtDate(n.updated)}${n.mood?' | Mood: '+n.mood:''}\nTags: ${n.tags.join(', ')||'none'}\n\n${tmp.innerText||''}\n\n${'─'.repeat(40)}\n`;
+  }).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  a.download='petal-notes-'+new Date().toISOString().slice(0,10)+'.txt';a.click();
+  toast98msg('✨ Exported!');
+}
+
+// ═══════════════════════════
+// MOOD MODAL
+// ═══════════════════════════
+function openMood(){
+  pendingMood=null;
+  const grid=document.getElementById('moodGrid');grid.innerHTML='';
+  MOODS.forEach(m=>{
+    const btn=document.createElement('div');btn.className='mood-btn';
+    btn.textContent=m.e;btn.title=m.l;
+    btn.onclick=()=>{
+      document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');pendingMood=m;
+      document.getElementById('moodLabel').textContent='Selected: '+m.e+' — '+m.l;
+    };
+    grid.appendChild(btn);
+  });
+  document.getElementById('moodModal').classList.add('open');
+}
+function closeMood(){document.getElementById('moodModal').classList.remove('open');}
+function applyMood(){
+  if(!pendingMood){closeMood();return;}
+  if(!currentId){toast98msg('Open a note first!');closeMood();return;}
+  const note=notes.find(n=>n.id===currentId);
+  if(note){note.mood=pendingMood.e;save();updateMoodDisplay(note);renderList();}
+  toast98msg('Mood set: '+pendingMood.e+' '+pendingMood.l);closeMood();
+}
+
+// ═══════════════════════════
+// STICKERS MODAL
+// ═══════════════════════════
+function openStickers(){
+  const grid=document.getElementById('stickerGrid');grid.innerHTML='';
+  STICKERS.forEach(s=>{
+    const btn=document.createElement('div');btn.className='sticker-btn';btn.textContent=s;
+    btn.onclick=()=>{
+      const nc=document.getElementById('noteContent');nc.focus();
+      document.execCommand('insertText',false,s);markDirty();
+      closeStickers();toast98msg('Sticker: '+s);
+    };
+    grid.appendChild(btn);
+  });
+  document.getElementById('stickerModal').classList.add('open');
+}
+function closeStickers(){document.getElementById('stickerModal').classList.remove('open');}
+
+// ═══════════════════════════
+// WORD SEARCH
+// ═══════════════════════════
+function generateWordSearch(){
+  const SIZE=9;
+  wsGridData=Array.from({length:SIZE},()=>Array(SIZE).fill(''));
+  wsSelected=[];wsFound=[];
+  const placedWords=[];
+  const dirs=[[0,1],[1,0],[1,1],[-1,1]];
+  const wordsToPlace=WS_WORDS.slice().sort(()=>Math.random()-0.5).slice(0,6);
+  wordsToPlace.forEach(word=>{
+    let tries=0,ok=false;
+    while(!ok&&tries<300){
+      tries++;
+      const dir=dirs[Math.floor(Math.random()*dirs.length)];
+      const r=Math.floor(Math.random()*SIZE),c=Math.floor(Math.random()*SIZE);
+      let fit=true;
+      for(let i=0;i<word.length;i++){
+        const nr=r+dir[0]*i,nc=c+dir[1]*i;
+        if(nr<0||nr>=SIZE||nc<0||nc>=SIZE){fit=false;break;}
+        if(wsGridData[nr][nc]&&wsGridData[nr][nc]!==word[i]){fit=false;break;}
+      }
+      if(fit){
+        for(let i=0;i<word.length;i++)wsGridData[r+dir[0]*i][c+dir[1]*i]=word[i];
+        placedWords.push(word);ok=true;
+      }
+    }
+  });
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)
+    if(!wsGridData[r][c])wsGridData[r][c]=alpha[Math.floor(Math.random()*26)];
+
+  const container=document.getElementById('wsGrid');container.innerHTML='';
+  for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+    const cell=document.createElement('div');cell.className='ws-cell';
+    cell.textContent=wsGridData[r][c];cell.dataset.r=r;cell.dataset.c=c;
+    cell.onclick=()=>wsClickCell(r,c,cell);container.appendChild(cell);
+  }
+  const wordsEl=document.getElementById('wsWords');
+  wordsEl.innerHTML=placedWords.map(w=>`<span class="ws-word" id="wsw-${w}">${w}</span>`).join('');
+  document.getElementById('wsScore').textContent='';
+}
+
+function wsClickCell(r,c,cell){
+  const key=r+','+c;
+  const idx=wsSelected.findIndex(s=>s.key===key);
+  if(idx>=0){wsSelected.splice(idx,1);cell.classList.remove('selected');}
+  else{wsSelected.push({r,c,key,el:cell});cell.classList.add('selected');}
+  if(wsSelected.length>=2)wsCheckMatch();
+}
+
+function wsCheckMatch(){
+  const word=wsSelected.map(s=>wsGridData[s.r][s.c]).join('');
+  const wordR=word.split('').reverse().join('');
+  const match=WS_WORDS.find(w=>w===word||w===wordR);
+  if(match&&!wsFound.includes(match)){
+    wsFound.push(match);
+    wsSelected.forEach(s=>s.el.classList.add('found'));
+    wsSelected=[];document.querySelectorAll('.ws-cell.selected').forEach(c=>c.classList.remove('selected'));
+    const wEl=document.getElementById('wsw-'+match);if(wEl)wEl.classList.add('found');
+    toast98msg('Found: '+match+' 🎉!');spawnConfetti();
+    const total=document.querySelectorAll('.ws-word').length;
+    if(wsFound.length===total)document.getElementById('wsScore').textContent='🏆 ALL WORDS FOUND! Amazing!!';
+    else document.getElementById('wsScore').textContent=wsFound.length+'/'+total+' found!';
+  }
+}
+
+function openWordSearch(){document.getElementById('wsModal').classList.add('open');generateWordSearch();}
+function closeWordSearch(){document.getElementById('wsModal').classList.remove('open');}
+
+// ═══════════════════════════
+// MAGIC PROMPTS
+// ═══════════════════════════
+function openMagic(){rollPrompts();document.getElementById('magicModal').classList.add('open');}
+function closeMagic(){document.getElementById('magicModal').classList.remove('open');}
+function rollPrompts(){
+  const shuffled=[...PROMPTS].sort(()=>Math.random()-0.5).slice(0,6);
+  const list=document.getElementById('promptList');list.innerHTML='';
+  shuffled.forEach(p=>{
+    const div=document.createElement('div');div.className='prompt-item';
+    div.textContent='✦ '+p;
+    div.onclick=()=>{
+      if(!currentId)newNote();
+      setTimeout(()=>{
+        document.getElementById('noteContent').focus();
+        document.execCommand('insertText',false,p+'\n\n');
+        markDirty();closeMagic();toast98msg('✨ Prompt inserted!');
+      },100);
+    };
+    list.appendChild(div);
+  });
+}
+
+// ═══════════════════════════
+// DIARY
+// ═══════════════════════════
+function openDiary(){
+  buildCalendar();buildDiaryList();
+  document.getElementById('diaryModal').classList.add('open');
+}
+function closeDiary(){document.getElementById('diaryModal').classList.remove('open');}
+function buildCalendar(){
+  const cal=document.getElementById('calendarWidget');cal.innerHTML='';
+  const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{
+    const h=document.createElement('div');
+    h.style.cssText='font-size:9px;font-weight:bold;text-align:center;padding:2px;color:#666;font-family:var(--mono);width:28px;';
+    h.textContent=d;cal.appendChild(h);
+  });
+  const first=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.style.width='28px';cal.appendChild(e);}
+  const noteDates=new Set(notes.map(n=>new Date(n.created).toDateString()));
+  for(let d=1;d<=daysInMonth;d++){
+    const dt=new Date(year,month,d).toDateString();
+    const cell=document.createElement('div');cell.className='cal-cell';
+    if(d===now.getDate())cell.classList.add('today');
+    else if(noteDates.has(dt))cell.classList.add('has-note');
+    cell.textContent=d;cal.appendChild(cell);
+  }
+  document.getElementById('diaryDateLabel').textContent=
+    now.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+}
+function buildDiaryList(){
+  const el=document.getElementById('diaryEntryList');
+  const today=new Date().toDateString();
+  const todayNotes=notes.filter(n=>new Date(n.created).toDateString()===today);
+  el.innerHTML=todayNotes.length
+    ?todayNotes.map(n=>`<div style="padding:2px 0;border-bottom:1px solid var(--pink3);">📄 ${escHtml(n.title||'Untitled')} <span style="color:#888;font-size:9px;">${fmtDate(n.updated)}</span></div>`).join('')
+    :'<em style="color:#888;">No entries today yet. Create one below!</em>';
+}
+function newDiaryNote(){
+  closeDiary();
+  const d=new Date();
+  const note={id:Date.now(),
+    title:'📅 '+d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),
+    content:'',tags:['diary'],mood:'',
+    created:d.toISOString(),updated:d.toISOString()};
+  notes.unshift(note);save();renderList();updateTagFilters();openNote(note.id);
+  setTimeout(()=>document.getElementById('noteContent').focus(),80);
+  toast98msg('📅 Diary entry created!');updateStreak();
+}
+
+// ═══════════════════════════
+// HELP
+// ═══════════════════════════
+function openHelp(){document.getElementById('helpModal').classList.add('open');}
+function closeHelp(){document.getElementById('helpModal').classList.remove('open');}
+
+// ═══════════════════════════
+// CONFETTI
+// ═══════════════════════════
+function spawnConfetti(){
+  const colors=['#ffb6c1','#ff69b4','#ffd700','#98fb98','#87ceeb','#dda0dd','#ff6347','#ffc8d0'];
+  for(let i=0;i<22;i++){
+    const el=document.createElement('div');el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.borderRadius=Math.random()>0.5?'50%':'0';
+    el.style.animationDelay=(Math.random()*0.6)+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),2200);
+  }
+}
+
+// ═══════════════════════════
+// HELPERS
+// ═══════════════════════════
+function minimizeAnim(){
+  const w=document.querySelector('.win98');
+  w.style.transition='transform 0.3s,opacity 0.3s';
+  w.style.transform='scale(0.95) translateY(20px)';w.style.opacity='0.4';
+  setTimeout(()=>{w.style.transform='';w.style.opacity='1';w.style.transition='';},700);
+}
+
+function fmtDate(iso){
+  if(!iso)return'—';
+  const d=new Date(iso),now=new Date(),diff=(now-d)/1000;
+  if(diff<60)return'just now';
+  if(diff<3600)return Math.floor(diff/60)+'m ago';
+  if(diff<86400)return Math.floor(diff/3600)+'h ago';
+  if(diff<604800)return Math.floor(diff/86400)+'d ago';
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+
+function escHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let toastTimer;
+function toast98msg(msg){
+  const t=document.getElementById('toast98');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+// ═══════════════════════════
+// KEYBOARD SHORTCUTS
+// ═══════════════════════════
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey){
+    if(e.key==='n'){e.preventDefault();newNote();}
+    if(e.key==='s'){e.preventDefault();saveCurrentNote();toast98msg('💾 Saved!');}
+  }
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+  }
+});
+
+// ═══════════════════════════
+// INIT
+// ═══════════════════════════
+load();renderList();updateTagFilters();updateStreak();
+
+if(!notes.length){
+  const welcome={
+    id:Date.now(),
+    title:'Welcome to Petal Notes! 🌸',
+    content:'Hello, gorgeous! Welcome to <b>Petal Notes for Windows 98</b>. 💕<br><br>Here\'s everything you can do:<br><br>• 🎀 <b>Mood Tracker</b> — tag each note with your current mood<br>• ✨ <b>Sticker Picker</b> — insert 48 cute stickers anywhere<br>• 🔤 <b>Mini Word Search</b> — play a game when you need a break<br>• 🌸 <b>Magic Prompts</b> — 24 writing prompts for inspiration<br>• 📅 <b>Diary Mode</b> — calendar view of all your note days<br>• 🔥 <b>Daily Streak</b> — track your consecutive writing days<br>• 🎉 <b>Confetti</b> — because every day deserves a celebration!<br>• 💾 <b>Auto-save</b> — notes save automatically as you type<br><br>─────────────────────────<br><br>Press <b>Ctrl+N</b> for a new note. Press <b>Ctrl+S</b> to save. Escape closes any popup.<br><br>Happy writing! 🌷',
+    tags:['welcome'],mood:'🌸',
+    created:new Date().toISOString(),updated:new Date().toISOString()
+  };
+  notes.push(welcome);save();renderList();updateTagFilters();openNote(welcome.id);
+}
+</script>
+</body>
+</html>
